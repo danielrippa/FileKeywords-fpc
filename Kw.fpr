@@ -1,0 +1,34 @@
+program Kw;
+
+uses
+  KwParams, KwFiles;
+
+var
+  Parameters: TKwParams;
+
+begin
+
+  Parameters := ParseCommandLineParameters;
+
+  if Parameters.FilePath = '' then begin
+    WriteLn(StdErr, 'Usage: kw.exe [-a|-r|-c] <file> [keywords]');
+    WriteLn(StdErr, '');
+    WriteLn(StdErr, '  -a         Add keywords (append to existing)');
+    WriteLn(StdErr, '  -r         Remove keywords');
+    WriteLn(StdErr, '  -c         Clear all keywords');
+    WriteLn(StdErr, '  keywords   Space-separated keyword list');
+    WriteLn(StdErr, '');
+    WriteLn(StdErr, 'Examples:');
+    WriteLn(StdErr, '  kw.exe file.jpg project important');
+    WriteLn(StdErr, '  kw.exe -a file.jpg vacation');
+    WriteLn(StdErr, '  kw.exe -r file.docx draft');
+    WriteLn(StdErr, '  kw.exe -c file.mp3');
+    WriteLn(StdErr, '');
+    WriteLn(StdErr, 'Note: Uses System.Keywords property, compatible with ls.exe and Windows Explorer');
+    ExitCode := 1;
+    Halt;
+  end;
+
+  SetFileTags(Parameters);
+
+end.
